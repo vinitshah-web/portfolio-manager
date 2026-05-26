@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FinanceOS - Institutional-grade AI Personal Finance Intelligence and Valuation System. Dashboard for DCF Modeling, Portfolio Stress Testing, and Personal expense tracking.">
+  <title>FinanceOS // Personal Finance Intelligence System</title>
+  
+  <!-- Premium Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Chart.js CDN for high-fidelity interactive visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- 1. SIDEBAR NAVIGATION -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <span>Finance</span>OS
+      </div>
+      <div class="brand-tag">INSTITUTIONAL</div>
+    </div>
+    
+    <nav class="nav-menu">
+      <li class="nav-item active" data-tab="dashboard" id="nav-dash">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+        </svg>
+        Overview Dashboard
+      </li>
+      <li class="nav-item" data-tab="valuation" id="nav-val">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+        </svg>
+        Valuation Engine
+      </li>
+      <li class="nav-item" data-tab="portfolio" id="nav-port">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z" />
+        </svg>
+        Portfolio Intelligence
+      </li>
+      <li class="nav-item" data-tab="expenses" id="nav-exp">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5M4.5 19.25V6.25m15 13V6.25M7.5 16.25V10m3 6.25V12m3 4.25v-1.5m3 1.75V11" />
+        </svg>
+        Expense Intelligence
+      </li>
+      <li class="nav-item" data-tab="theses" id="nav-thesis">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25" />
+        </svg>
+        Investment Journal
+      </li>
+      <li class="nav-item" data-tab="copilot" id="nav-copilot">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 0 1-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8Z" />
+        </svg>
+        AI Command Center
+      </li>
+    </nav>
+    
+    <div class="profile-card">
+      <span class="profile-name" id="sidebar-profile-name">Principal Portfolio Manager</span>
+      <span class="profile-style" id="sidebar-profile-style">Sovereign India Growth Style</span>
+    </div>
+  </aside>
+
+  <!-- 2. MAIN APPLICATION CONTENT -->
+  <main class="main-content">
+    
+    <!-- Top Header Status Indicators -->
+    <header class="top-header">
+      <div class="system-status">
+        <div>
+          <span class="status-dot"></span> System Live // Q2 2026
+        </div>
+      </div>
+      
+      <!-- Populated dynamically by app.js -->
+      <div class="indicators-bar" id="macro-indicators-bar"></div>
+    </header>
+
+    <!-- WORKSPACE 1: DASHBOARD OVERVIEW -->
+    <section class="workspace active" id="dashboard-tab">
+      <div class="grid-3x1">
+        <div class="glass-panel">
+          <span class="metric-label">Aggregate net asset value</span>
+          <div class="metric-value" id="dash-net-worth">₹0.00</div>
+          <span class="panel-subtitle">Liquid cash + public securities ledger</span>
+        </div>
+        <div class="glass-panel">
+          <span class="metric-label">Securities valuation</span>
+          <div class="metric-value" id="dash-portfolio-val">₹0.00</div>
+          <span class="panel-subtitle">Total equity capitalization</span>
+        </div>
+        <div class="glass-panel" style="position: relative;">
+          <span class="metric-label">Capital Buffer & Beta</span>
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="metric-value" id="dash-cash-bal">₹0</div>
+            <div class="td-mono" style="font-size: 1.25rem; font-weight: 700; color: var(--accent-gold);">
+              Beta: <span id="dash-beta">1.00</span>
+            </div>
+          </div>
+          <span class="panel-subtitle">Liquid funds cushion vs. weighted beta volatility</span>
+        </div>
+      </div>
+
+      <div class="grid-main-side">
+        <!-- Live Research Updates & Theses -->
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Active Investment Theses <span>// Journal Summary</span></h3>
+            <button class="btn btn-primary" onclick="document.getElementById('nav-thesis').click()">Journal Manager</button>
+          </div>
+          <div id="dash-journal-list" style="display: flex; flex-direction: column; gap: 1rem;">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Cash Flow & Runway Indicator -->
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Capital Burn <span>// Runway</span></h3>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 1.25rem; flex-grow: 1; justify-content: center;">
+            <div>
+              <span class="metric-label" style="font-size: 0.65rem;">Active Monthly Burn Rate</span>
+              <div class="metric-value" id="dash-monthly-burn" style="font-size: 1.5rem; margin-top: 0.25rem;">₹0</div>
+            </div>
+            <div>
+              <span class="metric-label" style="font-size: 0.65rem;">Current Survival Runway</span>
+              <div class="metric-value" id="dash-runway" style="font-size: 1.5rem; margin-top: 0.25rem; color: var(--accent-emerald);">₹0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Earnings Calendar & Catalysts -->
+        <div class="glass-panel" id="earnings-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Earnings Calendar <span>// Q1 FY27 Releases</span></h3>
+          </div>
+          <div class="table-container" style="max-height: 180px; overflow-y: auto;">
+            <table style="font-size: 0.75rem;">
+              <thead>
+                <tr>
+                  <th>Ticker</th>
+                  <th>Date</th>
+                  <th>Est EPS</th>
+                  <th>Est Rev</th>
+                </tr>
+              </thead>
+              <tbody id="earnings-table-body-dash">
+                <!-- Dynamically rendered -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE 2: VALUATION ENGINE (DCF & CCA) -->
+    <section class="workspace" id="valuation-tab">
+      <div class="glass-panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Valuation & DCF Engine <span>// Intrinsic Value Calculator</span></h3>
+          <div class="ticker-tab-container">
+            <div class="ticker-tab active" data-ticker="RELIANCE">RELIANCE</div>
+            <div class="ticker-tab" data-ticker="TCS">TCS</div>
+            <div class="ticker-tab" data-ticker="INFY">INFY</div>
+          </div>
+        </div>
+
+        <div class="grid-3x1" style="margin-bottom: 1.5rem;">
+          <div class="glass-panel" style="background: rgba(255, 255, 255, 0.02); padding: 1rem;">
+            <span class="metric-label">Implied share price (dcf)</span>
+            <div class="metric-value" id="intrinsic-value-output" style="color: var(--accent-gold);">₹0.00</div>
+          </div>
+          <div class="glass-panel" style="background: rgba(255, 255, 255, 0.02); padding: 1rem;">
+            <span class="metric-label">Current Market Price</span>
+            <div class="metric-value" id="current-market-price-output">₹0.00</div>
+          </div>
+          <div class="glass-panel" style="background: rgba(255, 255, 255, 0.02); padding: 1rem;">
+            <span class="metric-label">Margin of Safety</span>
+            <div id="valuation-delta-output" class="metric-trend trend-bullish" style="font-size: 1.75rem; font-weight: 700; margin-top: 0.25rem;">+0.0%</div>
+          </div>
+        </div>
+
+        <div class="grid-main-side" style="align-items: start;">
+          <!-- DCF Sliders and Model Inputs -->
+          <div class="glass-panel" style="border-color: rgba(255, 255, 255, 0.03);">
+            <h4 class="metric-label" style="margin-bottom: 1rem; color: var(--text-primary); border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 0.25rem;">
+              Valuation Variables & Projections
+            </h4>
+            
+            <div class="slider-grid">
+              <div class="form-group">
+                <label>Cost of Capital (WACC)</label>
+                <div class="slider-container">
+                  <input type="range" id="val-wacc-slider" min="5.0" max="15.0" step="0.1" value="8.2">
+                  <span class="slider-val" id="val-wacc-slider-val">8.2%</span>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label>Terminal growth rate</label>
+                <div class="slider-container">
+                  <input type="range" id="val-terminal-growth-slider" min="0.5" max="5.0" step="0.1" value="2.5">
+                  <span class="slider-val" id="val-terminal-growth-slider-val">2.5%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="input-block-grid">
+              <div class="form-group">
+                <label>Current revenue (₹M)</label>
+                <input type="number" id="val-revenue" value="245000" step="1000">
+              </div>
+              <div class="form-group">
+                <label>Corporate tax rate (%)</label>
+                <input type="number" id="val-tax-rate" value="20" step="0.5">
+              </div>
+              <div class="form-group">
+                <label>Net Debt / (Cash) (₹M)</label>
+                <input type="number" id="val-net-debt" value="-65000" step="1000">
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label>Shares Outstanding (M)</label>
+              <input type="number" id="val-shares" value="7430" step="10">
+            </div>
+
+            <!-- Years 1-5 Revenue Growth Sliders -->
+            <h5 class="metric-label" style="font-size: 0.65rem; color: var(--accent-gold); margin-bottom: 0.5rem;">Forecast revenue growth rates (Yr 1 - Yr 5)</h5>
+            <div class="slider-grid">
+              <div class="slider-container"><span style="width: 35px; font-size: 0.75rem;">Yr 1:</span><input type="range" id="val-growth-yr1-slider" min="-10" max="40" step="0.5" value="12"><span class="slider-val" id="val-growth-yr1-slider-val">12%</span></div>
+              <div class="slider-container"><span style="width: 35px; font-size: 0.75rem;">Yr 2:</span><input type="range" id="val-growth-yr2-slider" min="-10" max="40" step="0.5" value="11.5"><span class="slider-val" id="val-growth-yr2-slider-val">11.5%</span></div>
+              <div class="slider-container"><span style="width: 35px; font-size: 0.75rem;">Yr 3:</span><input type="range" id="val-growth-yr3-slider" min="-10" max="40" step="0.5" value="10.5"><span class="slider-val" id="val-growth-yr3-slider-val">10.5%</span></div>
+              <div class="slider-container"><span style="width: 35px; font-size: 0.75rem;">Yr 4:</span><input type="range" id="val-growth-yr4-slider" min="-10" max="40" step="0.5" value="9.5"><span class="slider-val" id="val-growth-yr4-slider-val">9.5%</span></div>
+              <div class="slider-container"><span style="width: 35px; font-size: 0.75rem;">Yr 5:</span><input type="range" id="val-growth-yr5-slider" min="-10" max="40" step="0.5" value="8.5"><span class="slider-val" id="val-growth-yr5-slider-val">8.5%</span></div>
+            </div>
+
+            <!-- Years 1-5 Margin Sliders -->
+            <h5 class="metric-label" style="font-size: 0.65rem; color: var(--accent-gold); margin-top: 1rem; margin-bottom: 0.5rem;">Forecast operating margins (Yr 1 - Yr 5)</h5>
+            <div class="slider-grid">
+              <div class="slider-container"><span style="width: 35px; font-size: 0.75rem;">Yr 1:</span><input type="range" id="val-margin-yr1-slider" min="5" max="70" step="0.5" value="43.5"><span class="slider-val" id="val-margin-yr1-slider-val">43.5%</span></div>
+              <div class="slider-container"><span style="width: 35px; font-size: 0.75rem;">Yr 2:</span><input type="range" id="val-margin-yr2-slider" min="5" max="70" step="0.5" value="43.5"><span class="slider-val" id="val-margin-yr2-slider-val">43.5%</span></div>
+              <div class="slider-container"><span style="width: 35px; font-size: 0.75rem;">Yr 3:</span><input type="range" id="val-margin-yr3-slider" min="5" max="70" step="0.5" value="43"><span class="slider-val" id="val-margin-yr3-slider-val">43%</span></div>
+              <div class="slider-container"><span style="width: 35px; font-size: 0.75rem;">Yr 4:</span><input type="range" id="val-margin-yr4-slider" min="5" max="70" step="0.5" value="43"><span class="slider-val" id="val-margin-yr4-slider-val">43%</span></div>
+              <div class="slider-container"><span style="width: 35px; font-size: 0.75rem;">Yr 5:</span><input type="range" id="val-margin-yr5-slider" min="5" max="70" step="0.5" value="42.5"><span class="slider-val" id="val-margin-yr5-slider-val">42.5%</span></div>
+            </div>
+          </div>
+
+          <!-- Sensitivity Matrix & Comps Analysis -->
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <!-- Sensitivity Heatmap -->
+            <div class="glass-panel" style="border-color: rgba(255, 255, 255, 0.03);">
+              <h4 class="metric-label" style="margin-bottom: 0.75rem; color: var(--text-primary);">WACC vs. Perpetuity Growth Sensitivity Table</h4>
+              <div class="table-container">
+                <table class="heatmap-table">
+                  <tbody id="sensitivity-table">
+                    <!-- Dynamic rendering from app.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+            <!-- Comps Company Analysis -->
+            <div class="glass-panel" style="border-color: rgba(255, 255, 255, 0.03);">
+              <h4 class="metric-label" style="margin-bottom: 0.75rem; color: var(--text-primary);">Comparable Companies Multiples Matrix</h4>
+              <div class="table-container">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Ticker</th>
+                      <th>Price</th>
+                      <th>P/S Multiple</th>
+                      <th>P/E Multiple</th>
+                      <th>Net Margin</th>
+                    </tr>
+                  </thead>
+                  <tbody id="comps-table-body">
+                    <!-- Dynamic rendering from app.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE 3: PORTFOLIO RISK & ALLOCATION -->
+    <section class="workspace" id="portfolio-tab">
+      <div class="grid-main-side">
+        <!-- Securities Ledger -->
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Asset Holdings Ledger <span>// Transactions</span></h3>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th>Sector</th>
+                  <th>Shares</th>
+                  <th>Cost Basis</th>
+                  <th>Market Price</th>
+                  <th>Market Value</th>
+                  <th>Unrealized P&L</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="portfolio-table-body">
+                <!-- Dynamically rendered -->
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Add holding form -->
+          <h4 class="metric-label" style="margin-top: 2rem; margin-bottom: 1rem; color: var(--text-primary);">Add Asset Transaction</h4>
+          <form id="add-asset-form" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+            <div class="form-group">
+              <label>Ticker symbol</label>
+              <input type="text" id="asset-ticker" required placeholder="e.g. AMZN">
+            </div>
+            <div class="form-group">
+              <label>Asset Name</label>
+              <input type="text" id="asset-name" required placeholder="e.g. Amazon.com Inc.">
+            </div>
+            <div class="form-group">
+              <label>Sector Allocation</label>
+              <select id="asset-sector">
+                <option value="Technology">Technology</option>
+                <option value="Financials">Financials</option>
+                <option value="Real Estate">Real Estate</option>
+                <option value="Fixed Income">Fixed Income</option>
+                <option value="Healthcare">Healthcare</option>
+                <option value="Energy">Energy</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Shares Count</label>
+              <input type="number" id="asset-shares" step="0.01" required placeholder="0.00">
+            </div>
+            <div class="form-group">
+              <label>Cost Basis (₹)</label>
+              <input type="number" id="asset-cost" step="0.01" required placeholder="0.00">
+            </div>
+            <div class="form-group">
+              <label>Current Price (₹)</label>
+              <input type="number" id="asset-price" step="0.01" required placeholder="0.00">
+            </div>
+            <div class="form-group">
+              <label>Asset Beta Coefficient</label>
+              <input type="number" id="asset-beta" step="0.05" value="1.00">
+            </div>
+            <div style="grid-column: span 3; display: flex; justify-content: flex-end; margin-top: 0.5rem;">
+              <button class="btn btn-primary" type="submit">Execute Asset purchase</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Side Container (stacking exposure chart, watchlist, rebalancer) -->
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <!-- Sector Exposure -->
+          <div class="glass-panel" style="height: auto;">
+            <div class="panel-header">
+              <h3 class="panel-title">Sector Exposure</h3>
+            </div>
+            <div style="height: 180px; position: relative;">
+              <canvas id="portfolio-allocation-chart"></canvas>
+            </div>
+            <div class="legend-group" id="portfolio-legend"></div>
+          </div>
+
+          <!-- Watchlist Panel -->
+          <div class="glass-panel">
+            <div class="panel-header">
+              <h3 class="panel-title">Equity Watchlist <span>// Target Margins</span></h3>
+            </div>
+            <div class="table-container" style="max-height: 200px; overflow-y: auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ticker</th>
+                    <th>Price</th>
+                    <th>DCF Fair</th>
+                    <th>Safety Margin</th>
+                  </tr>
+                </thead>
+                <tbody id="watchlist-table-body">
+                  <!-- Dynamically rendered -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Rebalancing Calculator -->
+          <div class="glass-panel">
+            <div class="panel-header">
+              <h3 class="panel-title">Portfolio Rebalancer <span>// Mandates</span></h3>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.8rem;">
+              <p style="color: var(--text-muted); font-size: 0.7rem;">Compare actual allocations vs. strategic asset target weights and calculate trade adjustments.</p>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label style="font-size: 0.65rem;">Tech Target %</label>
+                  <input type="number" id="rebal-target-tech" value="50" min="0" max="100" style="padding: 0.35rem 0.5rem; font-size: 0.75rem;">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label style="font-size: 0.65rem;">Fin. Target %</label>
+                  <input type="number" id="rebal-target-fin" value="20" min="0" max="100" style="padding: 0.35rem 0.5rem; font-size: 0.75rem;">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label style="font-size: 0.65rem;">Real Estate %</label>
+                  <input type="number" id="rebal-target-re" value="15" min="0" max="100" style="padding: 0.35rem 0.5rem; font-size: 0.75rem;">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label style="font-size: 0.65rem;">Bonds Target %</label>
+                  <input type="number" id="rebal-target-fi" value="15" min="0" max="100" style="padding: 0.35rem 0.5rem; font-size: 0.75rem;">
+                </div>
+              </div>
+              <button class="btn btn-primary" id="recalculate-rebal-btn" style="width: 100%; padding: 0.4rem; font-size: 0.75rem; justify-content: center;">Run Rebalance Audit</button>
+              <div id="rebal-results" style="border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 0.5rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.75rem;">
+                <!-- Results output -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portfolio Stress Simulator -->
+      <div class="glass-panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Macro Stress Testing Simulator <span>// Portfolio Drawdowns</span></h3>
+        </div>
+        <div class="scenario-grid">
+          <div class="scenario-card active" data-scenario="1970s Stagflation">
+            <div class="scenario-title">1970s Stagflation</div>
+            <div class="scenario-impact">Est Drawdown: -18.5%</div>
+          </div>
+          <div class="scenario-card" data-scenario="2008 Credit Crunch">
+            <div class="scenario-title">2008 Credit Crunch</div>
+            <div class="scenario-impact">Est Drawdown: -34.2%</div>
+          </div>
+          <div class="scenario-card" data-scenario="AI Bubble Deflation">
+            <div class="scenario-title">AI Bubble Deflation</div>
+            <div class="scenario-impact">Est Drawdown: -28.9%</div>
+          </div>
+        </div>
+
+        <div class="grid-main-side" style="align-items: center;">
+          <div style="height: 250px; position: relative;">
+            <canvas id="stress-scenario-chart"></canvas>
+          </div>
+          <div style="padding: 1rem; border-left: 1px solid rgba(255, 255, 255, 0.05); height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem;">
+            <div>
+              <span class="metric-label" style="font-size: 0.65rem;">Simulated Shock Impairment</span>
+              <div class="metric-value" id="stress-loss-pct" style="color: var(--accent-crimson);">-18.5%</div>
+            </div>
+            <div>
+              <span class="metric-label" style="font-size: 0.65rem;">Capital Impairment Value</span>
+              <div class="metric-value" id="stress-loss-val" style="font-size: 1.75rem; color: var(--accent-crimson);">₹0</div>
+            </div>
+            <div>
+              <span class="metric-label" style="font-size: 0.65rem;">Simulated Post-Shock NAV Value</span>
+              <div class="metric-value" id="stress-post-val" style="font-size: 1.75rem; color: var(--accent-emerald);">₹0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE 4: PERSONAL EXPENSE INTELLIGENCE -->
+    <section class="workspace" id="expenses-tab">
+      <div class="grid-main-side">
+        <!-- Expense Ledger -->
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Outflow Accounts Ledger <span>// Cash Flow</span></h3>
+          </div>
+          <div class="table-container" style="max-height: 300px; overflow-y: auto; margin-bottom: 1.5rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="expenses-table-body">
+                <!-- Dynamically rendered -->
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="metric-label" style="margin-bottom: 1rem; color: var(--text-primary);">Record New Cash Outflow</h4>
+          <form id="add-expense-form" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+            <div class="form-group">
+              <label>Outflow Description</label>
+              <input type="text" id="exp-name" required placeholder="e.g. Bloomberg Terminal Subscription">
+            </div>
+            <div class="form-group">
+              <label>Category Allocation</label>
+              <select id="exp-category">
+                <option value="Housing">Housing</option>
+                <option value="Food">Food</option>
+                <option value="Software">Software</option>
+                <option value="Transportation">Transportation</option>
+                <option value="Health & Wellness">Health & Wellness</option>
+                <option value="Travel & Leisure">Travel & Leisure</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Monthly Cost (₹)</label>
+              <input type="number" id="exp-amount" required placeholder="0.00">
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; padding-top: 1.25rem;">
+              <input type="checkbox" id="exp-recurring" style="width: 16px; height: 16px;">
+              <label for="exp-recurring" style="cursor: pointer; text-transform: none;">Is structural / recurring overhead?</label>
+            </div>
+            <div style="grid-column: span 2; display: flex; justify-content: flex-end; margin-top: 0.5rem;">
+              <button class="btn btn-primary" type="submit">Record Expense</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Overview Panel & Category Donut -->
+        <div class="glass-panel" style="justify-content: space-between;">
+          <div>
+            <span class="metric-label">Monthly Aggregate burn</span>
+            <div class="metric-value" id="exp-total-monthly" style="font-size: 1.75rem;">₹0</div>
+          </div>
+          <div>
+            <span class="metric-label">Annual capital drag</span>
+            <div class="metric-value" id="exp-total-annual" style="font-size: 1.75rem;">₹0</div>
+          </div>
+          <div>
+            <span class="metric-label">Fixed Recurring Overhead ratio</span>
+            <div class="metric-value" id="exp-recurring-ratio" style="font-size: 1.75rem; color: var(--accent-gold);">0%</div>
+          </div>
+          <div style="height: 150px; position: relative;">
+            <canvas id="expense-category-chart"></canvas>
+          </div>
+          <div class="legend-group" id="expense-legend" style="margin-top: 0.5rem;"></div>
+        </div>
+      </div>
+
+      <!-- Compound Wealth / FIRE Planner -->
+      <div class="glass-panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Capital Accumulation & FIRE Projection <span>// 15-Year Trajectory</span></h3>
+        </div>
+        <div class="grid-main-side" style="align-items: center;">
+          <div style="height: 280px; position: relative;">
+            <canvas id="fire-path-chart"></canvas>
+          </div>
+          <div style="padding: 1rem; border-left: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.85rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 1rem;">
+            <p>
+              This projection assumes a base professional salary of <strong>₹15,000/month</strong>, compounding at a <strong>7% real annual return rate</strong>.
+            </p>
+            <p>
+              <strong style="color: var(--accent-emerald);">Optimized path</strong> assumes executing a 15% reduction in discretionary monthly outflow lines and routing capital straight to securities.
+            </p>
+            <p style="font-size: 0.75rem; color: var(--text-muted);">
+              Note: This simulation tracks inflation offsets and models direct reinvestment cycles.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE 5: INVESTMENT JOURNAL / THESIS TRACKER -->
+    <section class="workspace" id="theses-tab">
+      <div class="grid-side-main">
+        <!-- Input Form Left Column -->
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Record Thesis</h3>
+          </div>
+          <form id="add-thesis-form" style="display: flex; flex-direction: column; gap: 0.8rem;">
+            <div class="form-group">
+              <label>Ticker</label>
+              <input type="text" id="thesis-ticker" required placeholder="e.g. TSLA">
+            </div>
+            <div class="form-group">
+              <label>Thesis Headline Title</label>
+              <input type="text" id="thesis-title" required placeholder="e.g. Autonomous Fleet Leverage Moat">
+            </div>
+            <div class="form-group">
+              <label>Thesis stance</label>
+              <select id="thesis-type">
+                <option value="Buy Thesis">Buy Thesis (Accumulate)</option>
+                <option value="Hold Thesis">Hold Thesis (Maintain)</option>
+                <option value="Sell Thesis">Sell Thesis (Liquidate)</option>
+              </select>
+            </div>
+            <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+              <div>
+                <label>Entry Price (₹)</label>
+                <input type="number" id="thesis-entry" required placeholder="0">
+              </div>
+              <div>
+                <label>Target Price (₹)</label>
+                <input type="number" id="thesis-target" required placeholder="0">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Summary Rationale</label>
+              <textarea id="thesis-summary" rows="3" required placeholder="Outline core macroeconomic & sector reasons..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Growth Catalysts (comma-separated)</label>
+              <textarea id="thesis-catalysts" rows="2" placeholder="e.g. R&D improvements, regulatory rate cuts, scaling margins"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Structural Risks (comma-separated)</label>
+              <textarea id="thesis-risks" rows="2" placeholder="e.g. Refinancing cost, multiple contraction, supply chain friction"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="margin-top: 0.5rem;">Log Thesis to Journal</button>
+          </form>
+        </div>
+
+        <!-- Ledger View Right Column -->
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <h3 class="panel-title" style="margin-bottom: 0.5rem;">Securities Intelligence Journal Database</h3>
+          <div class="grid-2x2" id="theses-cards-container" style="overflow-y: auto; max-height: calc(100vh - 160px);">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE 6: COPILOT AI CHAT -->
+    <section class="workspace" id="copilot-tab">
+      <div class="grid-main-side">
+        <!-- Chat Area -->
+        <div class="chat-container">
+          <div class="chat-messages" id="copilot-chat-messages">
+            <!-- Messages populated by app.js -->
+          </div>
+          <div class="chat-input-bar">
+            <input type="text" id="copilot-input" placeholder="Enter financial query or command (e.g. /dcf MSFT, /portfolio-audit, /help)...">
+            <button class="btn btn-primary" id="copilot-send-btn">Submit Command</button>
+          </div>
+        </div>
+
+        <!-- Side Instructions Guide -->
+        <div class="glass-panel" style="gap: 1rem; font-size: 0.85rem;">
+          <h4 class="metric-label" style="color: var(--accent-gold); border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 0.35rem;">
+            Terminal Commands
+          </h4>
+          
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <p>
+              Type commands directly into the terminal line to trigger quantitative calculations and research briefs:
+            </p>
+            <ul style="list-style-type: none; display: flex; flex-direction: column; gap: 0.5rem;">
+              <li><strong style="font-family: var(--font-mono); color: var(--text-primary);">/dcf TCS</strong><br><span style="color: var(--text-secondary); font-size: 0.75rem;">Runs discrete INR valuation cash flow model.</span></li>
+              <li><strong style="font-family: var(--font-mono); color: var(--text-primary);">/portfolio-audit</strong><br><span style="color: var(--text-secondary); font-size: 0.75rem;">Computes allocations and risk beta matrix.</span></li>
+              <li><strong style="font-family: var(--font-mono); color: var(--text-primary);">/stress-test 2</strong><br><span style="color: var(--text-secondary); font-size: 0.75rem;">Models systemic credit event drawdown.</span></li>
+              <li><strong style="font-family: var(--font-mono); color: var(--text-primary);">/expense-health</strong><br><span style="color: var(--text-secondary); font-size: 0.75rem;">Calculates lifestyle burn runway.</span></li>
+              <li><strong style="font-family: var(--font-mono); color: var(--text-primary);">/watchlist</strong><br><span style="color: var(--text-secondary); font-size: 0.75rem;">Checks target pricing and safety margins.</span></li>
+              <li><strong style="font-family: var(--font-mono); color: var(--text-primary);">/rebalance</strong><br><span style="color: var(--text-secondary); font-size: 0.75rem;">Audits current vs target sector exposures.</span></li>
+              <li><strong style="font-family: var(--font-mono); color: var(--text-primary);">/earnings</strong><br><span style="color: var(--text-secondary); font-size: 0.75rem;">Lists upcoming calendar releases and catalysts.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Load Seed & Logic Files -->
+  <script src="default_data.js"></script>
+  <script src="copilot.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
